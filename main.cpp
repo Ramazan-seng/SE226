@@ -1,93 +1,24 @@
 #include <iostream>
-#include <sstream>
-
 using namespace std;
 
-void swapValues(int* p1, int* p2) {
-    int temp = *p1;
-    *p1 = *p2;
-    *p2 = temp;
-}
-
-void printArray(int* arr, int size) {
-    for (int i = 0; i < size; i++) {
-        cout << *(arr+i) << " ";
+double geometricSeries(int n, double r) {
+    if (n == 0) {
+        return 1;
     }
-}
-
-int findMax(int* arr, int size) {
-    int max = arr[0];
-    for (int i = 1; i < size; i++) {
-        if (arr[i] > max)
-            max = arr[i];
-    }
-    return max;
-}
-
-void reverseArray(int* arr, int size) {
-    for (int i = 0; i < size / 2; i++) {
-        swapValues(&arr[i], &arr[size - 1 - i]);
-    }
-}
-
-int* createArray(int size) {
-    int* arr = new int[size];
-    for (int i = 0; i < size; i++) {
-        cin >> *(arr+i);
-    }
-    return arr;
-}
-
-void deleteArray(int* arr) {
-    delete[] arr;
+    return (r * geometricSeries(n - 1, r)) + 1;
 }
 
 int main() {
-    cout << "Creating dynamic array..." << endl;
+    int n;
+    double r;
 
-    int size;
-    cout << "Enter array size: ";
-    cin >> size;
+    cout << "Enter n:";
+    cin >> n;
 
-    cout << "Enter values: ";
-    int* arr = createArray(size);
+    cout << "Enter r:";
+    cin >> r;
 
-    cout << "Array elements:" << endl;
-    printArray(arr, size);
-    cout << endl;
-
-    cout << "Maximum element: " << findMax(arr, size) << endl;
-
-    cout << "----------------------------------" << endl;
-
-    int a = 5, b = 8;
-
-    cout << "Swapping two numbers" << endl;
-    cout << "Before swap" << endl;
-    cout << "a = " << a << endl;
-    cout << "b = " << b << endl;
-
-    swapValues(&a, &b);
-
-    cout << "After swap" << endl;
-    cout << "a = " << a << endl;
-    cout << "b = " << b << endl;
-
-    cout << "----------------------------------" << endl;
-
-    cout << "Reversing array..." << endl;
-    reverseArray(arr, size);
-
-    cout << "Array after reverseArray:" << endl;
-    printArray(arr, size);
-    cout << endl;
-
-    cout << "----------------------------------" << endl;
-
-    cout << "Deleting array..." << endl;
-    deleteArray(arr);
-
-    cout << "Memory released successfully." << endl;
+    cout << "Result: " << geometricSeries(n, r) << endl;
 
     return 0;
 }
